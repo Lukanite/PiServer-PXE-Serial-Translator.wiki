@@ -35,5 +35,21 @@ lrwxrwxrwx 1 root root    34 Jul 25  2018 b8-27-eb-xx-xx-xx -> /var/lib/piserver
 If that works, congrats! If not, you might have some pesky firewalls blocking packets from going one way or another. I'd recommend using Wireshark to capture the traffic to see where communication stops. You can stop here if you're lazy since it technically "works," or you can use patch DNSMasq to do this redirection automatically for you, which makes the integration seam a little less noticeable.
 
 # Patching/Rebuilding DNSMasq
-Coming soon!
+The main page for Piserver actually contains instructions on how to build DNSMasq.
+To apply this patch, you should still obtain the source
+```
+sudo apt-get install libnetfilter-conntrack-dev libidn11-dev libgmp-dev nettle-dev liblua5.2-dev
+git clone --depth 1 http://thekelleys.org.uk/git/dnsmasq.git
+cd dnsmasq
+```
+but before running the build, download and apply the patch file:
+```
+patch src/tftp.c /path/to/downloaded/patch/file.patch
+```
+and then continue on your way.
+```
+debuild -uc -us
+cd ..
+sudo dpkg -i dnsmasq-base_*.deb dnsmasq_*.deb
+```
 
